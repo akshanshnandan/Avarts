@@ -33,6 +33,9 @@ public class RunLogTest {
             check(runs.get(0).getDate().equals("2026-11-26"), "First date was not saved.");
             check(runs.get(0).getDistanceMiles() == 3.0, "First distance was not saved.");
             check(runs.get(1).getDurationMinutes() == 25, "Second duration was not saved.");
+            check(reopened.getTotalRuns() == 2, "Reopened run count is wrong.");
+            check(reopened.getTotalMiles() == 5.0, "Reopened mileage is wrong.");
+            check(reopened.getAveragePace() == 11.0, "Reopened average pace is wrong.");
             check(new RunLog(file.getAbsolutePath()).getRuns().size() == 2,
                     "Repeated reopening should not duplicate runs.");
 
