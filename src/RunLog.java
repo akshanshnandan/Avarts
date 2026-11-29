@@ -1,9 +1,114 @@
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Scanner;
 
 public class RunLog {
+    private ArrayList<Run> runs;
+    private String fileName;
+
+    public RunLog(String fileName) throws IOException {
+        runs = new ArrayList<Run>();
+        this.fileName = fileName;
+        loadRuns();
+    }
+
+    private void loadRuns() throws IOException {
+        File file = new File(fileName);
+        if (!file.exists()) {
+            return;
+        }
+
+        BufferedReader reader = new BufferedReader(new FileReader(file));
+        try {
+            String line = reader.readLine();
+            while (line != null) {
+                String[] parts = line.split(",", -1);
+                if (parts.length != 3) {
+                    throw new IOException("Invalid run in " + fileName + ": " + line);
+                }
+                try {
+                    runs.add(new Run(parts[0], Double.parseDouble(parts[1]),
+                            Integer.parseInt(parts[2])));
+                } catch (IllegalArgumentException e) {
+                    throw new IOException("Invalid run in " + fileName + ": " + line, e);
+                }
+                line = reader.readLine();
+            }
+        } finally {
+            reader.close();
+        }
+    }
+
+    public void addRun(Run run) throws IOException {
+        BufferedWriter writer = new BufferedWriter(new FileWriter(fileName, true));
+        try {
+            writer.write(run.getDate() + "," + run.getDistanceMiles() + ","
+                    + run.getDurationMinutes());
+            writer.newLine();
+        } finally {
+            writer.close();
+        }
+        runs.add(run);
+    }
+
+    public ArrayList<Run> getRuns() {
+        return new ArrayList<Run>(runs);
+    }
+
+    public int getTotalRuns() {
+        return runs.size();
+    }
+
+    public double getTotalMiles() {
+        double total = 0;
+        for (int i = 0; i < runs.size(); i++) {
+            total += runs.get(i).getDistanceMiles();
+        }
+        return total;
+    }
+
+    public double getWeeklyMiles() {
+        LocalDate today = LocalDate.now();
+        LocalDate monday = today.minusDays(today.getDayOfWeek().getValue() - 1);
+        LocalDate sunday = monday.plusDays(6);
+        double total = 0;
+        for (int i = 0; i < runs.size(); i++) {
+            Run run = runs.get(i);
+            LocalDate date = LocalDate.parse(run.getDate());
+            if (!date.isBefore(monday) && !date.isAfter(sunday)) {
+                total += run.getDistanceMiles();
+            }
+        }
+        return total;
+    }
+
+    public double getAveragePace() {
+        double miles = 0;
+        int minutes = 0;
+        for (int i = 0; i < runs.size(); i++) {
+            miles += runs.get(i).getDistanceMiles();
+            minutes += runs.get(i).getDurationMinutes();
+        }
+        if (miles == 0) {
+            return 0;
+        }
+        return minutes / miles;
+    }
+
     public static void main(String[] args) {
-        ArrayList<Run> runs = new ArrayList<Run>();
+        RunLog log;
+        try {
+            log = new RunLog("runs.csv");
+        } catch (IOException e) {
+            System.out.println("Could not load runs: " + e.getMessage());
+            return;
+        }
         Scanner scanner = new Scanner(System.in);
 
         while (true) {
@@ -40,12 +145,15 @@ public class RunLog {
                     double miles = Double.parseDouble(milesText);
                     int minutes = Integer.parseInt(minutesText);
                     Run run = new Run(date, miles, minutes);
-                    runs.add(run);
+                    log.addRun(run);
                     System.out.println("Run logged.");
                 } catch (IllegalArgumentException e) {
                     System.out.println("Invalid run: " + e.getMessage());
+                } catch (IOException e) {
+                    System.out.println("Could not save run: " + e.getMessage());
                 }
             } else if (choice.equals("2")) {
+                ArrayList<Run> runs = log.getRuns();
                 if (runs.isEmpty()) {
                     System.out.println("No runs logged yet.");
                 } else {
