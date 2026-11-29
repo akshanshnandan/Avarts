@@ -27,6 +27,8 @@ public class AvartsGUI extends JFrame implements ActionListener {
     private JLabel totalMiles;
     private JLabel weeklyMiles;
     private JLabel averagePace;
+    private JLabel longestRun;
+    private JLabel fastestPace;
     private JLabel message;
 
     public AvartsGUI(RunLog log) {
@@ -69,15 +71,19 @@ public class AvartsGUI extends JFrame implements ActionListener {
         center.add(new JScrollPane(history), BorderLayout.CENTER);
 
         JPanel bottom = new JPanel(new BorderLayout(0, 10));
-        JPanel stats = new JPanel(new GridLayout(2, 2, 10, 5));
+        JPanel stats = new JPanel(new GridLayout(3, 2, 10, 5));
         totalRuns = new JLabel();
         totalMiles = new JLabel();
         weeklyMiles = new JLabel();
         averagePace = new JLabel();
+        longestRun = new JLabel();
+        fastestPace = new JLabel();
         stats.add(totalRuns);
         stats.add(totalMiles);
         stats.add(weeklyMiles);
         stats.add(averagePace);
+        stats.add(longestRun);
+        stats.add(fastestPace);
         message = new JLabel(" ");
         bottom.add(stats, BorderLayout.CENTER);
         bottom.add(message, BorderLayout.SOUTH);
@@ -123,6 +129,8 @@ public class AvartsGUI extends JFrame implements ActionListener {
         totalMiles.setText(String.format("Total mileage: %.2f mi", log.getTotalMiles()));
         weeklyMiles.setText(String.format("This week: %.2f mi", log.getWeeklyMiles()));
         averagePace.setText(String.format("Average pace: %.2f min/mi", log.getAveragePace()));
+        longestRun.setText(String.format("Longest run: %.2f mi", log.getLongestRun()));
+        fastestPace.setText(String.format("Fastest pace: %.2f min/mi", log.getFastestPace()));
     }
 
     public static void main(String[] args) {
