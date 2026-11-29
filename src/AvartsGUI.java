@@ -95,6 +95,8 @@ public class AvartsGUI extends JFrame implements ActionListener {
             minutesField.setText("");
             message.setText("Run logged.");
             refresh();
+        } catch (NumberFormatException e) {
+            message.setText("Enter valid numbers for miles and minutes.");
         } catch (IllegalArgumentException e) {
             message.setText("Invalid run: " + e.getMessage());
         } catch (IOException e) {
