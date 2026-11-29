@@ -101,6 +101,31 @@ public class RunLog {
         return minutes / miles;
     }
 
+    public double getLongestRun() {
+        double longest = 0;
+        for (int i = 0; i < runs.size(); i++) {
+            double miles = runs.get(i).getDistanceMiles();
+            if (miles > longest) {
+                longest = miles;
+            }
+        }
+        return longest;
+    }
+
+    public double getFastestPace() {
+        if (runs.isEmpty()) {
+            return 0;
+        }
+        double fastest = runs.get(0).getPaceMinutesPerMile();
+        for (int i = 1; i < runs.size(); i++) {
+            double pace = runs.get(i).getPaceMinutesPerMile();
+            if (pace < fastest) {
+                fastest = pace;
+            }
+        }
+        return fastest;
+    }
+
     public static void main(String[] args) {
         RunLog log;
         try {
