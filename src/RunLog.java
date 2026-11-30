@@ -20,6 +20,7 @@ public class RunLog {
 
     private void loadRuns() throws IOException {
         File file = new File(fileName);
+        // A new user has no CSV history to load yet.
         if (!file.exists()) {
             return;
         }
@@ -46,6 +47,7 @@ public class RunLog {
     }
 
     public void addRun(Run run) throws IOException {
+        // Append one run without erasing earlier workouts.
         BufferedWriter writer = new BufferedWriter(new FileWriter(fileName, true));
         try {
             writer.write(run.getDate() + "," + run.getDistanceMiles() + ","
@@ -54,10 +56,12 @@ public class RunLog {
         } finally {
             writer.close();
         }
+        // Show the run in memory only after the file write succeeds.
         runs.add(run);
     }
 
     public ArrayList<Run> getRuns() {
+        // Callers can inspect history without changing the log's own list.
         return new ArrayList<Run>(runs);
     }
 
@@ -75,6 +79,7 @@ public class RunLog {
 
     public double getWeeklyMiles() {
         LocalDate today = LocalDate.now();
+        // Start at this week's Monday so runs from last week are excluded.
         LocalDate monday = today.minusDays(today.getDayOfWeek().getValue() - 1);
         LocalDate sunday = monday.plusDays(6);
         double total = 0;
@@ -98,6 +103,7 @@ public class RunLog {
         if (miles == 0) {
             return 0;
         }
+        // Total time divided by total miles weights each run by its distance.
         return minutes / miles;
     }
 
@@ -116,6 +122,7 @@ public class RunLog {
         if (runs.isEmpty()) {
             return 0;
         }
+        // Fewer minutes per mile means a faster run.
         double fastest = runs.get(0).getPaceMinutesPerMile();
         for (int i = 1; i < runs.size(); i++) {
             double pace = runs.get(i).getPaceMinutesPerMile();

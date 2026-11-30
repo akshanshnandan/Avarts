@@ -4,6 +4,11 @@
 # Log file
 *.log
 runs.csv
+out/
+tmp/
+.idea/
+.vscode/
+*.iml
 
 # BlueJ files
 *.ctxt

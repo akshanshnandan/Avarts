@@ -11,12 +11,14 @@ public class Run {
             throw new IllegalArgumentException("Date must be in yyyy-MM-dd format.");
         }
 
+        // Check dates now so weekly totals can parse every saved run later.
         try {
             LocalDate.parse(date);
         } catch (DateTimeParseException e) {
             throw new IllegalArgumentException("Date must be a real date in yyyy-MM-dd format.");
         }
 
+        // Zero makes pace undefined; negative and nonfinite values are not valid miles.
         if (!Double.isFinite(distanceMiles) || distanceMiles <= 0) {
             throw new IllegalArgumentException("Distance must be a positive number of miles.");
         }

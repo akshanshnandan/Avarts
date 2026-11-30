@@ -100,6 +100,7 @@ public class AvartsGUI extends JFrame implements ActionListener {
             milesField.setText("");
             minutesField.setText("");
             message.setText("Run logged.");
+            // Refresh after saving so the display agrees with the stored runs.
             refresh();
         } catch (NumberFormatException e) {
             message.setText("Enter valid numbers for miles and minutes.");
@@ -136,6 +137,7 @@ public class AvartsGUI extends JFrame implements ActionListener {
     public static void main(String[] args) {
         try {
             final RunLog log = new RunLog("runs.csv");
+            // Swing windows should be created on the event dispatch thread.
             SwingUtilities.invokeLater(new Runnable() {
                 public void run() {
                     new AvartsGUI(log).setVisible(true);
