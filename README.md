@@ -12,7 +12,7 @@ Avarts lets users enter runs through a Swing window and view their running histo
 
 Runs are saved in `runs.csv` in the directory where the application is started and loaded when Avarts opens. The file is created when the first run is logged. An empty history shows zero for each statistic.
 
-![Avarts system architecture](docs/SystemDiagram-Original.png)
+![Avarts system architecture](docs/SystemDiagram-original.png)
 
 ## Tech Stack
 
